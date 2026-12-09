@@ -154,6 +154,19 @@ Une application de gestion de membres avec :
 - CSS ;
 - Docker et MySQL.
 
+## Vérifier
+
+Vous devez être capable de :
+
+- expliquer la différence entre un projet et une application ;
+- citer les trois parties du modèle MTV ;
+- expliquer à quoi sert l'ORM ;
+- dire pourquoi l'administration ne remplace pas l'interface publique.
+
+Si une réponse reste floue, relisez la section correspondante avant de continuer.
+
+---
+
 ## Points clés
 
 - Django est un framework web Python complet.
