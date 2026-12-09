@@ -114,7 +114,7 @@ python manage.py collectstatic --noinput
 134 static files copied to '/.../DJANGO/staticfiles'.
 ```
 
-Le nombre dépend des dépendances installées, notamment l'admin.
+Le nombre dépend des dependencies installées, notamment l'admin.
 
 Le dossier `staticfiles/` est généré : il ne doit pas être versionné.
 
@@ -199,7 +199,7 @@ python manage.py collectstatic --noinput
 gunicorn config.wsgi:application --bind 0.0.0.0:8000
 ```
 
-`collectstatic` doit tourner après l'installation des dépendances et avant le
+`collectstatic` doit tourner après l'installation des dependencies et avant le
 démarrage de Gunicorn.
 
 ## Vérifier dans le navigateur

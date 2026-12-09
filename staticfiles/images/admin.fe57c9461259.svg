@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="Parcours dans l'administration Django">
+  <rect width="900" height="360" fill="#f4f7fb"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172033">Administration Django</text>
+
+  <rect x="40" y="100" width="160" height="90" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="120" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">Connexion</text>
+  <text x="120" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">/admin/</text>
+
+  <rect x="250" y="100" width="160" height="90" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="330" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">Membres</text>
+  <text x="330" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">liste</text>
+
+  <rect x="460" y="100" width="160" height="90" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="540" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">Fiche</text>
+  <text x="540" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">ajouter / modifier</text>
+
+  <rect x="670" y="100" width="190" height="90" rx="14" fill="#e8f7ef" stroke="#b7e4ca" stroke-width="2"/>
+  <text x="765" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#157347">MySQL</text>
+  <text x="765" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">données persistées</text>
+
+  <defs>
+    <marker id="fleche-admin" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2457d6"/>
+    </marker>
+  </defs>
+
+  <line x1="200" y1="145" x2="240" y2="145" stroke="#2457d6" stroke-width="3" marker-end="url(#fleche-admin)"/>
+  <line x1="410" y1="145" x2="450" y2="145" stroke="#2457d6" stroke-width="3" marker-end="url(#fleche-admin)"/>
+  <line x1="620" y1="145" x2="660" y2="145" stroke="#157347" stroke-width="3" marker-end="url(#fleche-admin)"/>
+
+  <rect x="40" y="240" width="820" height="70" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="70" y="270" font-family="Arial, sans-serif" font-size="15" fill="#172033"><tspan font-weight="700">list_display</tspan> : colonnes visibles</text>
+  <text x="330" y="270" font-family="Arial, sans-serif" font-size="15" fill="#172033"><tspan font-weight="700">list_filter</tspan> : filtres latéraux</text>
+  <text x="590" y="270" font-family="Arial, sans-serif" font-size="15" fill="#172033"><tspan font-weight="700">actions</tspan> : activer / désactiver</text>
+  <text x="70" y="296" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">L'admin est un outil interne : il reste protégé par un compte administrateur.</text>
+</svg>

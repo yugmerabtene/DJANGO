@@ -16,7 +16,7 @@ DJANGO/
 
 ## Objectifs
 
-- Comprendre l'évaluation paresseuse.
+- Comprendre la lazy evaluation.
 - Enchaîner les filtres.
 - Utiliser les opérateurs de champ.
 - Lire les méthodes `get`, `first`, `exists`, `count`.
@@ -40,7 +40,7 @@ encore envoyé.
 
 ![Chaîne QuerySet Django](static/images/queryset.svg)
 
-## 2. L'évaluation paresseuse
+## 2. La lazy evaluation
 
 ```python
 membres = Membre.objects.filter(actif=True)   # aucun SQL
@@ -271,7 +271,7 @@ print(Membre.objects.values("role").annotate(total=Count("id")))
 
 ## Points clés
 
-- Un QuerySet est paresseux et se met en cache après évaluation.
+- Un QuerySet est lazy et se met en cache après évaluation.
 - `filter()` combine les conditions avec ET.
 - `Q` permet le OU et les combinaisons complexes.
 - Le double underscore exprime les opérations de champ.

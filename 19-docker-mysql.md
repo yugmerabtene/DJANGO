@@ -145,7 +145,7 @@ CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers
 - `python:3.12-slim` : image légère ;
 - `PYTHONUNBUFFERED=1` : logs immédiats ;
 - les paquets système servent à compiler `mysqlclient` ;
-- les dépendances sont copiées avant le code pour profiter du cache Docker ;
+- les dependencies sont copiées avant le code pour profiter du cache Docker ;
 - `check` vérifie la configuration pendant le build ;
 - Gunicorn sert l'application.
 

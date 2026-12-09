@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="Points de sécurité Django">
+  <rect width="900" height="360" fill="#f4f7fb"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172033">Sécurité avant mise en ligne</text>
+
+  <rect x="40" y="100" width="250" height="150" rx="16" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="165" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2457d6">Réglages</text>
+  <text x="65" y="174" font-family="Arial, sans-serif" font-size="14" fill="#172033">DEBUG = False</text>
+  <text x="65" y="200" font-family="Arial, sans-serif" font-size="14" fill="#172033">SECRET_KEY unique</text>
+  <text x="65" y="226" font-family="Arial, sans-serif" font-size="14" fill="#172033">ALLOWED_HOSTS strict</text>
+
+  <rect x="325" y="100" width="250" height="150" rx="16" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="450" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2457d6">Transport</text>
+  <text x="350" y="174" font-family="Arial, sans-serif" font-size="14" fill="#172033">HTTPS</text>
+  <text x="350" y="200" font-family="Arial, sans-serif" font-size="14" fill="#172033">CSRF_TRUSTED_ORIGINS</text>
+  <text x="350" y="226" font-family="Arial, sans-serif" font-size="14" fill="#172033">En-têtes de sécurité</text>
+
+  <rect x="610" y="100" width="250" height="150" rx="16" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="735" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#2457d6">Données</text>
+  <text x="635" y="174" font-family="Arial, sans-serif" font-size="14" fill="#172033">Sauvegardes MySQL</text>
+  <text x="635" y="200" font-family="Arial, sans-serif" font-size="14" fill="#172033">Comptes nominatifs</text>
+  <text x="635" y="226" font-family="Arial, sans-serif" font-size="14" fill="#172033">Permissions minimales</text>
+
+  <rect x="40" y="285" width="820" height="44" rx="12" fill="#fff1f0" stroke="#f2c7c2" stroke-width="2"/>
+  <text x="70" y="313" font-family="Arial, sans-serif" font-size="14" fill="#b42318">Ne jamais versionner le fichier .env ni laisser DEBUG=True en production.</text>
+</svg>

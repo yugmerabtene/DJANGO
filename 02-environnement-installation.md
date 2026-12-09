@@ -18,7 +18,7 @@ Le projet Django lui-même sera créé au chapitre suivant.
 - Créer un environnement virtuel.
 - Installer Django.
 - Vérifier la version.
-- Comprendre `pip` et les dépendances.
+- Comprendre `pip` et les dependencies.
 - Préparer un fichier `requirements.txt`.
 
 ---
@@ -164,7 +164,7 @@ La commande doit afficher `5.2.20` sans erreur.
 
 ## Points clés
 
-- Un environnement virtuel isole les dépendances.
+- Un environnement virtuel isole les dependencies.
 - `source .venv/bin/activate` active l'environnement sous Linux/macOS.
 - `python -m pip install "Django==5.2.20"` installe la version du cours.
 - `requirements.txt` permet de reproduire l'installation.

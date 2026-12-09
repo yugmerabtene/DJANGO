@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="Chaîne QuerySet Django">
+  <rect width="900" height="360" fill="#f4f7fb"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172033">QuerySet : construire une requête</text>
+
+  <rect x="40" y="90" width="180" height="100" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="130" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">Membre.objects</text>
+  <text x="130" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">tous les membres</text>
+
+  <rect x="260" y="90" width="180" height="100" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="350" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">.filter()</text>
+  <text x="350" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">restreindre</text>
+
+  <rect x="480" y="90" width="180" height="100" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="570" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#2457d6">.order_by()</text>
+  <text x="570" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">trier</text>
+
+  <rect x="700" y="90" width="160" height="100" rx="14" fill="#e8f7ef" stroke="#b7e4ca" stroke-width="2"/>
+  <text x="780" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#157347">SQL</text>
+  <text x="780" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">exécuté à l'itération</text>
+
+  <defs>
+    <marker id="fleche-qs" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2457d6"/>
+    </marker>
+  </defs>
+  <line x1="220" y1="140" x2="250" y2="140" stroke="#2457d6" stroke-width="3" marker-end="url(#fleche-qs)"/>
+  <line x1="440" y1="140" x2="470" y2="140" stroke="#2457d6" stroke-width="3" marker-end="url(#fleche-qs)"/>
+  <line x1="660" y1="140" x2="690" y2="140" stroke="#157347" stroke-width="3" marker-end="url(#fleche-qs)"/>
+
+  <rect x="40" y="240" width="820" height="70" rx="14" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+  <text x="70" y="270" font-family="Arial, sans-serif" font-size="15" fill="#172033">Les méthodes se chaînent sans toucher la base tant que le QuerySet n'est pas évalué.</text>
+  <text x="70" y="296" font-family="Arial, sans-serif" font-size="13" fill="#5d6b82">Exemples : .get(), .filter(actif=True), .order_by("nom"), .count().</text>
+</svg>

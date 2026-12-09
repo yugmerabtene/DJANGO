@@ -48,7 +48,7 @@ DJANGO/
 Django fournit déjà un modèle `User` qui gère :
 
 - le nom d'utilisateur ;
-- le mot de passe haché ;
+- le mot de passe stocké via hashing ;
 - la connexion et la session ;
 - les permissions ;
 - le statut actif ;

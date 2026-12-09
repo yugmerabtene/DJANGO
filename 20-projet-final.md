@@ -207,7 +207,7 @@ Avant un vrai déploiement :
 - [ ] Utilisateur MySQL dédié, sans droits root.
 - [ ] Comptes admin nominatifs.
 - [ ] Mots de passe solides.
-- [ ] Dépendances à jour.
+- [ ] Dependencies à jour.
 - [ ] Journaux conservés et surveillés.
 
 Les pages personnelles sont protégées par `login_required`. La gestion publique

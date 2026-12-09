@@ -181,7 +181,7 @@ indique le fichier, la ligne et le type d'erreur.
 
 ## Points clés
 
-- Un environnement virtuel isole les dépendances du projet.
+- Un environnement virtuel isole les dependencies du projet.
 - `python manage.py runserver` lance le serveur de développement.
 - `runserver` recharge automatiquement le code.
 - Le navigateur et les outils de développement suffisent pour vérifier le cours.

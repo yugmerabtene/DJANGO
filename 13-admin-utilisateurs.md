@@ -83,7 +83,7 @@ class MembreAdmin(admin.ModelAdmin):
     pass
 ```
 
-Le décorateur `@admin.register(Membre)` enregistre le modèle et sa configuration.
+Le decorator `@admin.register(Membre)` enregistre le modèle et sa configuration.
 
 ## 5. Vérifier l'écran
 

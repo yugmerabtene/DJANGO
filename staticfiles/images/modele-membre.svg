@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Champs du modèle Membre">
+  <rect width="760" height="520" fill="#f4f7fb"/>
+  <text x="40" y="48" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#172033">Modèle Membre</text>
+  <text x="40" y="78" font-family="Arial, sans-serif" font-size="15" fill="#5d6b82">Table SQL : membres_membre</text>
+
+  <rect x="60" y="110" width="640" height="350" rx="16" fill="#ffffff" stroke="#dbe3ef" stroke-width="2"/>
+
+  <rect x="60" y="110" width="640" height="54" rx="16" fill="#2457d6"/>
+  <rect x="60" y="148" width="640" height="16" fill="#2457d6"/>
+  <text x="90" y="145" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">membres_membre</text>
+
+  <g font-family="Arial, sans-serif" font-size="16">
+    <text x="90" y="205" fill="#172033" font-weight="700">id</text>
+    <text x="250" y="205" fill="#5d6b82">BigAutoField — clé primaire</text>
+    <line x1="80" y1="220" x2="680" y2="220" stroke="#dbe3ef"/>
+
+    <text x="90" y="252" fill="#172033" font-weight="700">prenom</text>
+    <text x="250" y="252" fill="#5d6b82">CharField(100)</text>
+    <line x1="80" y1="267" x2="680" y2="267" stroke="#dbe3ef"/>
+
+    <text x="90" y="299" fill="#172033" font-weight="700">nom</text>
+    <text x="250" y="299" fill="#5d6b82">CharField(100)</text>
+    <line x1="80" y1="314" x2="680" y2="314" stroke="#dbe3ef"/>
+
+    <text x="90" y="346" fill="#172033" font-weight="700">email</text>
+    <text x="250" y="346" fill="#5d6b82">EmailField — unique</text>
+    <line x1="80" y1="361" x2="680" y2="361" stroke="#dbe3ef"/>
+
+    <text x="90" y="393" fill="#172033" font-weight="700">telephone</text>
+    <text x="250" y="393" fill="#5d6b82">CharField(20) — optionnel</text>
+    <line x1="80" y1="408" x2="680" y2="408" stroke="#dbe3ef"/>
+
+    <text x="90" y="440" fill="#172033" font-weight="700">role</text>
+    <text x="250" y="440" fill="#5d6b82">utilisateur / editeur / administrateur</text>
+  </g>
+
+  <text x="40" y="500" font-family="Arial, sans-serif" font-size="14" fill="#5d6b82">Les champs actif, date_inscription et date_modification complètent le modèle.</text>
+</svg>

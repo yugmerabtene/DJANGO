@@ -19,7 +19,7 @@ DJANGO/
 - Transmettre un QuerySet au template.
 - Afficher un tableau de données.
 - Formater les dates et les libellés.
-- Comprendre l'évaluation paresseuse.
+- Comprendre la lazy evaluation.
 
 ---
 
@@ -49,7 +49,7 @@ def index(request):
 
 `Membre.objects.all()` renvoie un QuerySet, pas une liste Python.
 
-## 2. Le QuerySet est paresseux
+## 2. Le QuerySet est lazy
 
 Un QuerySet ne touche pas la base tant qu'il n'est pas évalué.
 
@@ -228,7 +228,7 @@ La route `modifier` sera créée au chapitre 11. Tant qu'elle n'existe pas,
 ## Points clés
 
 - Une vue interroge le modèle et transmet un QuerySet.
-- Un QuerySet est paresseux : le SQL part à l'évaluation.
+- Un QuerySet est lazy : le SQL part à l'évaluation.
 - `count()` donne le total.
 - `get_role_display()` affiche le libellé d'un choix.
 - Le filtre `date` formate les dates.

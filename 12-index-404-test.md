@@ -92,7 +92,7 @@ Points importants :
 - `Q` combine plusieurs conditions avec `|` (OU) ;
 - `Paginator(membres, 8)` affiche 8 membres par page ;
 - `get_page()` accepte une page absente ou invalide et renvoie la première page ;
-- `page` est itérable et expose `paginator`, `has_next`, etc.
+- `page` est iterable et expose `paginator`, `has_next`, etc.
 
 ## 2. La vue de test
 
@@ -100,7 +100,7 @@ Points importants :
 
 ```python
 def test(request):
-    """Vue minimale utilisée pour vérifier le routage et le template."""
+    """Vue minimale utilisée pour vérifier le routing et le template."""
     return render(
         request,
         "membres/test.html",

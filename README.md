@@ -1,7 +1,7 @@
 # Cours complet Django — gestion des utilisateurs
 
 Cours structuré en chapitres sur **Django**, le framework web Python qui fournit
-les vues, le routage, les templates, l'ORM, l'administration et les outils de
+les vues, le routing, les templates, l'ORM, l'administration et les outils de
 déploiement. La documentation officielle est disponible sur
 <https://docs.djangoproject.com/fr/stable/> et le sommaire de référence sur
 <https://www.w3schools.com/django/>.
@@ -23,6 +23,13 @@ l'**administration Django**, pas dans Swagger.
 
 ---
 
+## Convention terminologique
+
+Les termes techniques sont conservés en anglais, avec une phrase française
+autour : `lazy evaluation`, `routing`, `hashing`, `serialization`, `QuerySet`.
+Cette convention évite les calques comme « évaluation paresseuse » et aligne le
+vocabulaire sur la documentation Django.
+
 ## Ce que vous construisez
 
 Une application web de gestion de membres :
@@ -36,7 +43,7 @@ Une application web de gestion de membres :
 - administration personnalisée avec actions ;
 - page 404 personnalisée ;
 - base SQLite en local, MySQL avec Docker ;
-- interface habillée en CSS, sans dépendance front-end.
+- interface habillée en CSS, sans dependency front-end.
 
 Le projet final est le dossier courant. Il est déjà complet et testé ; les
 chapitres expliquent comment le reconstruire pas à pas.
@@ -145,7 +152,7 @@ docker compose down -v
 | 01 | [Introduction](01-introduction.md) | Qu'est-ce que Django, MTV, ORM, admin, écosystème |
 | 02 | [Environnement et installation](02-environnement-installation.md) | Python, venv, pip, création du projet |
 | 03 | [Projet et application](03-projet-application.md) | `django-admin`, `manage.py`, réglages, application `membres` |
-| 04 | [Vues et URLs](04-vues-et-urls.md) | Fonctions de vue, routage, paramètres, espaces de noms |
+| 04 | [Vues et URLs](04-vues-et-urls.md) | Fonctions de vue, routing, paramètres, espaces de noms |
 | 05 | [Templates et variables](05-templates-variables.md) | Dossiers de templates, contexte, variables, filtres |
 | 06 | [Tags, conditions, boucles et include](06-tags-conditions-boucles.md) | `{% if %}`, `{% for %}`, `{% url %}`, `{% include %}`, commentaires |
 
@@ -167,7 +174,7 @@ docker compose down -v
 | 13 | [Admin et utilisateurs](13-admin-utilisateurs.md) | Compte admin, enregistrement du modèle, premiers écrans |
 | 14 | [Inscription, connexion et compte](14-authentification.md) | Compte Django, inscription, connexion, espace personnel, suppression |
 | 15 | [Personnaliser l'admin](15-personnaliser-admin.md) | `list_display`, filtres, actions, champs en lecture seule |
-| 16 | [QuerySets](16-querysets.md) | Filtres, exclusions, tri, agrégation, évaluation paresseuse |
+| 16 | [QuerySets](16-querysets.md) | Filtres, exclusions, tri, agrégation, lazy evaluation |
 
 ### Partie 4 — Interface et production
 

@@ -64,7 +64,7 @@ construire une application web, avec plus de conventions et d'outils intégrés.
 Un **projet** Django contient la configuration globale :
 
 - réglages ;
-- routage principal ;
+- routing principal ;
 - point d'entrée WSGI/ASGI.
 
 Une **application** est un module réutilisable qui possède ses modèles, vues,
