@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Page introuvable — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<section class="etat-vide">
+    <p class="surtitre">Erreur 404</p>
+    <h1>Page introuvable</h1>
+    <p>La page demandée n'existe pas ou a été déplacée.</p>
+    <a class="bouton bouton-principal" href="{% url 'membres:index' %}">Retour à la liste des membres</a>
+</section>
+{% endblock %}

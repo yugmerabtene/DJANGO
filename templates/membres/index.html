@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Membres — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<section class="entete-page">
+    <div>
+        <p class="surtitre">Tableau de bord</p>
+        <h1>Membres</h1>
+        <p class="texte-doux">{{ total }} membre{{ total|pluralize }} enregistré{{ total|pluralize }}.</p>
+    </div>
+    <a class="bouton bouton-principal" href="{% url 'membres:ajouter' %}">Ajouter un membre</a>
+</section>
+
+<form class="barre-outils" method="get" action="{% url 'membres:index' %}">
+    <label class="champ-recherche">
+        <span>Rechercher</span>
+        <input type="search" name="q" value="{{ q }}" placeholder="Nom, prénom ou e-mail">
+    </label>
+    <label>
+        <span>Trier par</span>
+        <select name="tri">
+            <option value="nom" {% if tri == "nom" %}selected{% endif %}>Nom</option>
+            <option value="prenom" {% if tri == "prenom" %}selected{% endif %}>Prénom</option>
+            <option value="recent" {% if tri == "recent" %}selected{% endif %}>Inscription récente</option>
+            <option value="role" {% if tri == "role" %}selected{% endif %}>Rôle</option>
+        </select>
+    </label>
+    <button class="bouton" type="submit">Filtrer</button>
+    {% if q or tri != "nom" %}
+        <a class="lien-discret" href="{% url 'membres:index' %}">Réinitialiser</a>
+    {% endif %}
+</form>
+
+{% if membres %}
+    <div class="tableau-responsive">
+        <table class="tableau">
+            <thead>
+                <tr>
+                    <th scope="col">Membre</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">Rôle</th>
+                    <th scope="col">Inscription</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for membre in membres %}
+                    <tr>
+                        <td>
+                            <a class="lien-membre" href="{% url 'membres:detail' membre.pk %}">
+                                {{ membre.prenom }} {{ membre.nom }}
+                            </a>
+                            {% if membre.telephone %}
+                                <span class="texte-doux">{{ membre.telephone }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ membre.email }}</td>
+                        <td>{{ membre.get_role_display }}</td>
+                        <td>{{ membre.date_inscription|date:"d/m/Y" }}</td>
+                        <td>
+                            <span class="badge {% if membre.actif %}badge-actif{% else %}badge-inactif{% endif %}">
+                                {% if membre.actif %}Actif{% else %}Inactif{% endif %}
+                            </span>
+                        </td>
+                        <td class="actions">
+                            <a href="{% url 'membres:detail' membre.pk %}">Voir</a>
+                            <a href="{% url 'membres:modifier' membre.pk %}">Modifier</a>
+                            <a class="danger" href="{% url 'membres:supprimer' membre.pk %}">Supprimer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        <nav class="pagination" aria-label="Pagination des membres">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}&q={{ q|urlencode }}&tri={{ tri }}">Précédent</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&q={{ q|urlencode }}&tri={{ tri }}">Suivant</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="etat-vide">
+        <h2>Aucun membre trouvé</h2>
+        <p>Modifiez la recherche ou ajoutez un premier membre.</p>
+        <a class="bouton bouton-principal" href="{% url 'membres:ajouter' %}">Ajouter un membre</a>
+    </div>
+{% endif %}
+{% endblock %}

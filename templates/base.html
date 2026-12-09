@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gestion des utilisateurs{% endblock %}</title>
+    <link rel="icon" href="{% static 'images/logo.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="entete">
+        <a class="marque" href="{% url 'membres:index' %}">
+            <img src="{% static 'images/logo.svg' %}" alt="" width="42" height="42">
+            <span>Gestion des utilisateurs</span>
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{% url 'membres:index' %}">Membres</a>
+            <a href="{% url 'membres:ajouter' %}">Ajouter</a>
+            <a href="{% url 'membres:test' %}">Test</a>
+            <a href="{% url 'admin:index' %}">Administration</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        {% include "partials/_messages.html" %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pied">
+        <p>Cours Django — gestion des utilisateurs avec MySQL.</p>
+    </footer>
+</body>
+</html>

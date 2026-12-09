@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Vue de test — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<section class="entete-page">
+    <div>
+        <p class="surtitre">Vérification</p>
+        <h1>Vue de test</h1>
+        <p class="texte-doux">Cette page confirme que la vue, l'URL et le template répondent.</p>
+    </div>
+</section>
+
+<article class="carte">
+    <dl class="fiche">
+        <div>
+            <dt>Nombre de membres</dt>
+            <dd>{{ nombre }}</dd>
+        </div>
+        <div>
+            <dt>Date du serveur</dt>
+            <dd>{{ date|date:"d/m/Y à H:i:s" }}</dd>
+        </div>
+    </dl>
+</article>
+
+<p><a class="lien-discret" href="{% url 'membres:index' %}">Retour à la liste</a></p>
+{% endblock %}

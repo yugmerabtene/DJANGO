@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.venv/
+venv/
+staticfiles/*
+!staticfiles/.gitkeep
+media/
+.pytest_cache/
+.DS_Store

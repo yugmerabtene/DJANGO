@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer {{ membre }} — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<p class="fil-ariane">
+    <a href="{% url 'membres:index' %}">Membres</a> /
+    <a href="{% url 'membres:detail' membre.pk %}">{{ membre }}</a> / Suppression
+</p>
+
+<section class="carte carte-avertissement">
+    <p class="surtitre">Confirmation</p>
+    <h1>Supprimer {{ membre.prenom }} {{ membre.nom }} ?</h1>
+    <p>Cette action supprime définitivement la fiche et son adresse e-mail.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions-formulaire">
+            <button class="bouton bouton-danger" type="submit">Supprimer définitivement</button>
+            <a class="bouton" href="{% url 'membres:detail' membre.pk %}">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
