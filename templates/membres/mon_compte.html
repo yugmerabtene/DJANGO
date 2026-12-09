@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Mon compte — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<p class="fil-ariane"><a href="{% url 'membres:index' %}">Membres</a> / Mon compte</p>
+
+<section class="entete-page">
+    <div>
+        <p class="surtitre">Espace personnel</p>
+        <h1>Mon compte</h1>
+        <p class="texte-doux">{{ user.email }}</p>
+    </div>
+    <div class="actions-page">
+        <a class="bouton bouton-danger" href="{% url 'membres:supprimer_compte' %}">Supprimer mon compte</a>
+    </div>
+</section>
+
+<article class="carte">
+    <dl class="fiche">
+        <div>
+            <dt>Adresse e-mail</dt>
+            <dd>{{ user.email }}</dd>
+        </div>
+        <div>
+            <dt>Nom affiché</dt>
+            <dd>{{ user.get_full_name|default:"Non renseigné" }}</dd>
+        </div>
+        <div>
+            <dt>Dernière connexion</dt>
+            <dd>{{ user.last_login|date:"d/m/Y à H:i"|default:"Première connexion" }}</dd>
+        </div>
+        <div>
+            <dt>Type de compte</dt>
+            <dd>{% if user.is_superuser %}Administrateur{% else %}Utilisateur{% endif %}</dd>
+        </div>
+    </dl>
+</article>
+
+{% if membre %}
+    <section class="entete-page section-separee">
+        <div>
+            <p class="surtitre">Fiche membre</p>
+            <h2>{{ membre.prenom }} {{ membre.nom }}</h2>
+        </div>
+        <a class="bouton" href="{% url 'membres:detail' membre.pk %}">Voir ma fiche</a>
+    </section>
+
+    <article class="carte">
+        <dl class="fiche">
+            <div>
+                <dt>Prénom</dt>
+                <dd>{{ membre.prenom }}</dd>
+            </div>
+            <div>
+                <dt>Nom</dt>
+                <dd>{{ membre.nom }}</dd>
+            </div>
+            <div>
+                <dt>Téléphone</dt>
+                <dd>{{ membre.telephone|default:"Non renseigné" }}</dd>
+            </div>
+            <div>
+                <dt>Rôle</dt>
+                <dd>{{ membre.get_role_display }}</dd>
+            </div>
+            <div>
+                <dt>Statut</dt>
+                <dd>
+                    <span class="badge {% if membre.actif %}badge-actif{% else %}badge-inactif{% endif %}">
+                        {% if membre.actif %}Actif{% else %}Inactif{% endif %}
+                    </span>
+                </dd>
+            </div>
+            <div>
+                <dt>Inscription</dt>
+                <dd>{{ membre.date_inscription|date:"d/m/Y" }}</dd>
+            </div>
+        </dl>
+    </article>
+{% else %}
+    <div class="carte section-separee">
+        <p>Ce compte n'est pas associé à une fiche membre. C'est normal pour un compte administrateur créé avec <code>createsuperuser</code>.</p>
+    </div>
+{% endif %}
+
+{% if user.is_staff %}
+    <p><a class="lien-discret" href="{% url 'admin:index' %}">Ouvrir l'administration Django</a></p>
+{% endif %}
+{% endblock %}

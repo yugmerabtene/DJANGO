@@ -132,6 +132,6 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-LOGIN_URL = "/admin/login/"
-LOGIN_REDIRECT_URL = "/"
-LOGOUT_REDIRECT_URL = "/"
+LOGIN_URL = "membres:connexion"
+LOGIN_REDIRECT_URL = "membres:index"
+LOGOUT_REDIRECT_URL = "membres:index"

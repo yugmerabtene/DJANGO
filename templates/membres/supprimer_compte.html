@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer mon compte — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<p class="fil-ariane">
+    <a href="{% url 'membres:index' %}">Membres</a> /
+    <a href="{% url 'membres:mon_compte' %}">Mon compte</a> /
+    Suppression
+</p>
+
+<section class="entete-page">
+    <div>
+        <p class="surtitre">Confirmation</p>
+        <h1>Supprimer mon compte</h1>
+    </div>
+</section>
+
+<div class="carte carte-avertissement">
+    <p>Cette action supprime votre compte de connexion et votre fiche membre. Elle est définitive.</p>
+    <p>Adresse concernée : <strong>{{ user.email }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions-formulaire">
+            <button class="bouton bouton-danger" type="submit">Supprimer définitivement</button>
+            <a class="bouton" href="{% url 'membres:mon_compte' %}">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

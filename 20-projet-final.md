@@ -1,4 +1,4 @@
-# Chapitre 19 — Projet final
+# Chapitre 20 — Projet final
 
 ## Projet fil rouge — où en est-on ?
 
@@ -30,10 +30,16 @@ DJANGO/
 │       ├── details.html
 │       ├── formulaire.html
 │       ├── confirmer_suppression.html
+│       ├── inscription.html
+│       ├── connexion.html
+│       ├── mon_compte.html
+│       ├── supprimer_compte.html
 │       └── test.html
 ├── static/
 │   ├── css/style.css
 │   └── images/
+├── docker/
+│   └── mysql/init/01-grant-test-database.sh
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
@@ -73,6 +79,15 @@ DJANGO/
 6. `/1/supprimer/` demande confirmation.
 7. La suppression n'a lieu qu'en POST.
 
+### Comptes publics
+
+1. `/inscription/` crée un compte Django et une fiche membre.
+2. L'adresse e-mail sert d'identifiant de connexion.
+3. `/connexion/` ouvre une session.
+4. `/mon-compte/` affiche le compte et la fiche associée.
+5. `/mon-compte/supprimer/` supprime le compte et la fiche membre.
+6. La déconnexion se fait en `POST`.
+
 ### Administration
 
 1. `/admin/` exige une connexion.
@@ -100,9 +115,9 @@ python manage.py test
 
 ```text
 System check identified no issues (0 silenced).
-Found 18 test(s).
+Found 33 test(s).
 ...
-Ran 18 tests ...
+Ran 33 tests ...
 OK
 ```
 
@@ -113,6 +128,8 @@ Les tests couvrent :
 - le détail et la 404 ;
 - l'ajout, le doublon d'e-mail, la modification et la suppression ;
 - la vue de test et le template 404 ;
+- l'inscription, la connexion et la déconnexion ;
+- la suppression du compte et de la fiche membre ;
 - l'admin et la commande de données.
 
 ## 3. Vérifier les migrations
@@ -128,6 +145,7 @@ python manage.py makemigrations --check --dry-run
 membres
  [X] 0001_initial
  [X] 0002_telephone_role_actif_dates
+ [X] 0003_membre_utilisateur
 
 No changes detected
 ```
@@ -171,7 +189,7 @@ Puis :
 docker compose exec web python manage.py test
 ```
 
-**Résultat attendu** : `Ran 18 tests ... OK`.
+**Résultat attendu** : `Ran 33 tests ... OK`.
 
 ## 6. Checklist de sécurité
 
@@ -192,9 +210,9 @@ Avant un vrai déploiement :
 - [ ] Dépendances à jour.
 - [ ] Journaux conservés et surveillés.
 
-Le projet public ne exige pas de connexion pour consulter ou modifier les
-membres. Pour une vraie application, ajouter `login_required` ou des permissions
-sur les vues de gestion, ou réserver la gestion à l'admin.
+Les pages personnelles sont protégées par `login_required`. La gestion publique
+des membres reste ouverte dans ce cours pour rester simple ; pour une vraie
+application, ajouter des permissions ou réserver cette gestion à l'admin.
 
 ## 7. Correspondance avec W3Schools
 
@@ -213,7 +231,7 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 | For Loop | 06 |
 | Comments | 06 |
 | Include | 06, 11 |
-| QuerySet | 15 |
+| QuerySet | 16 |
 | Create Model | 07 |
 | Insert Data | 08 |
 | Update Data | 08 |
@@ -226,13 +244,14 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 | Add Test View | 12 |
 | Admin | 13 |
 | Create User | 13 |
-| Model Admin | 14 |
+| Users and authentication | 13, 14 |
+| Model Admin | 15 |
 | Add Members | 11, 13 |
 | Update Members | 11, 13 |
 | Delete Members | 11, 13 |
-| Deploy | 17, 18 |
-| Deploy WhiteNoise | 17 |
-| Deploy Docker | 18 |
+| Deploy | 18, 19 |
+| Deploy WhiteNoise | 18 |
+| Deploy Docker | 19 |
 
 ## 8. Ce que vous avez appris
 
@@ -243,6 +262,7 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 - Utiliser l'ORM pour créer, lire, modifier et supprimer.
 - Construire des formulaires validés.
 - Protéger les POST avec CSRF.
+- Créer un compte, connecter un utilisateur et protéger son espace personnel.
 - Paginer et rechercher des données.
 - Personnaliser l'admin.
 - Servir des fichiers statiques avec WhiteNoise.
@@ -250,7 +270,7 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 
 ## 9. Prochaines étapes
 
-- **Authentification** : `LoginRequiredMixin`, permissions par groupe.
+- **Permissions avancées** : groupes, `LoginRequiredMixin` sur les vues de gestion.
 - **Vues basées sur les classes** : `ListView`, `DetailView`, `CreateView`,
   `UpdateView`, `DeleteView`.
 - **Tests avancés** : tests de formulaires, de permissions, de performance.
@@ -263,13 +283,14 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 ## Vérifier une dernière fois
 
 1. `python manage.py check` : aucune erreur.
-2. `python manage.py test` : 18 tests OK.
+2. `python manage.py test` : 33 tests OK.
 3. `python manage.py makemigrations --check --dry-run` : aucun changement.
 4. Page d'accueil, recherche, tri, pagination.
 5. Ajout, modification, suppression.
-6. Admin.
-7. `collectstatic` et `DEBUG=False`.
-8. `docker compose up --build` avec MySQL.
+6. Inscription, connexion, espace personnel et suppression du compte.
+7. Admin.
+8. `collectstatic` et `DEBUG=False`.
+9. `docker compose up --build` avec MySQL.
 
 ## Points clés
 
@@ -283,4 +304,4 @@ sur les vues de gestion, ou réserver la gestion à l'admin.
 
 ---
 
-Précédent : [Dockeriser Django et MySQL](18-docker-mysql.md)
+Précédent : [Dockeriser Django et MySQL](19-docker-mysql.md)

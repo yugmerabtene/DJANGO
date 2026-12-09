@@ -1,4 +1,4 @@
-# Chapitre 15 — QuerySets
+# Chapitre 16 — QuerySets
 
 ## Projet fil rouge — où en est-on ?
 
@@ -281,4 +281,4 @@ print(Membre.objects.values("role").annotate(total=Count("id")))
 
 ---
 
-Précédent : [Personnaliser l'admin](14-personnaliser-admin.md) | Suivant : [Fichiers statiques et styles](16-fichiers-statiques.md)
+Précédent : [Personnaliser l'admin](15-personnaliser-admin.md) | Suivant : [Fichiers statiques et styles](17-fichiers-statiques.md)

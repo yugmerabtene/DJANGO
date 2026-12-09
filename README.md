@@ -31,6 +31,8 @@ Une application web de gestion de membres :
 - fiche détaillée ;
 - ajout, modification et suppression avec confirmation ;
 - validation des e-mails et refus des doublons ;
+- inscription, connexion et espace personnel ;
+- suppression de son propre compte et de sa fiche membre ;
 - administration personnalisée avec actions ;
 - page 404 personnalisée ;
 - base SQLite en local, MySQL avec Docker ;
@@ -158,22 +160,23 @@ docker compose down -v
 | 11 | [Détails, liens et template maître](11-details-liens-master.md) | Fiche, formulaire CRUD, CSRF, `get_object_or_404`, héritage de template |
 | 12 | [Index, 404 et vue de test](12-index-404-test.md) | Page d'accueil, pagination, 404 personnalisée, vue de diagnostic |
 
-### Partie 3 — Administration et QuerySets
+### Partie 3 — Administration, comptes et QuerySets
 
 | # | Chapitre | Contenu |
 |---|----------|---------|
 | 13 | [Admin et utilisateurs](13-admin-utilisateurs.md) | Compte admin, enregistrement du modèle, premiers écrans |
-| 14 | [Personnaliser l'admin](14-personnaliser-admin.md) | `list_display`, filtres, actions, champs en lecture seule |
-| 15 | [QuerySets](15-querysets.md) | Filtres, exclusions, tri, agrégation, évaluation paresseuse |
+| 14 | [Inscription, connexion et compte](14-authentification.md) | Compte Django, inscription, connexion, espace personnel, suppression |
+| 15 | [Personnaliser l'admin](15-personnaliser-admin.md) | `list_display`, filtres, actions, champs en lecture seule |
+| 16 | [QuerySets](16-querysets.md) | Filtres, exclusions, tri, agrégation, évaluation paresseuse |
 
 ### Partie 4 — Interface et production
 
 | # | Chapitre | Contenu |
 |---|----------|---------|
-| 16 | [Fichiers statiques et styles](16-fichiers-statiques.md) | `static/`, `{% static %}`, CSS responsive, images SVG |
-| 17 | [WhiteNoise et collectstatic](17-whitenoise-collectstatic.md) | `collectstatic`, compression, cache, erreurs classiques |
-| 18 | [Dockeriser Django et MySQL](18-docker-mysql.md) | Dockerfile, Compose, MySQL, Gunicorn, migrations au démarrage |
-| 19 | [Projet final](19-projet-final.md) | Relecture complète, tests, sécurité, déploiement, pistes |
+| 17 | [Fichiers statiques et styles](17-fichiers-statiques.md) | `static/`, `{% static %}`, CSS responsive, images SVG |
+| 18 | [WhiteNoise et collectstatic](18-whitenoise-collectstatic.md) | `collectstatic`, compression, cache, erreurs classiques |
+| 19 | [Dockeriser Django et MySQL](19-docker-mysql.md) | Dockerfile, Compose, MySQL, Gunicorn, migrations au démarrage |
+| 20 | [Projet final](20-projet-final.md) | Relecture complète, tests, sécurité, déploiement, pistes |
 
 Le code final est le projet lui-même. Les tests se trouvent dans
 [`membres/tests.py`](membres/tests.py).
@@ -230,10 +233,16 @@ DJANGO/
 │       ├── details.html
 │       ├── formulaire.html
 │       ├── confirmer_suppression.html
+│       ├── inscription.html
+│       ├── connexion.html
+│       ├── mon_compte.html
+│       ├── supprimer_compte.html
 │       └── test.html
 ├── static/
 │   ├── css/style.css
 │   └── images/
+├── docker/
+│   └── mysql/init/01-grant-test-database.sh
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
@@ -247,8 +256,9 @@ DJANGO/
 
 ## Vérification du code
 
-Le projet est livré avec **18 tests** couvrant le modèle, les vues CRUD, la
-recherche, la pagination, le template 404, l'admin et la commande de données.
+Le projet est livré avec **33 tests** couvrant le modèle, les vues CRUD, la
+recherche, la pagination, le template 404, l'admin, l'inscription, la connexion,
+la suppression de compte et la commande de données.
 
 ```bash
 python manage.py check
@@ -259,7 +269,7 @@ Résultat attendu :
 
 ```text
 System check identified no issues (0 silenced).
-Ran 18 tests ...
+Ran 33 tests ...
 OK
 ```
 

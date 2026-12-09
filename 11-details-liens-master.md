@@ -241,7 +241,7 @@ Les blocs `{% block title %}` et `{% block content %}` seront remplis par les
 templates enfants.
 
 Le lien vers la vue de test sera ajouté au chapitre 12, en même temps que la
-route. Les fichiers statiques seront créés au chapitre 16 ; en attendant, la page
+route. Les fichiers statiques seront créés au chapitre 17 ; en attendant, la page
 fonctionne sans style.
 
 ## 6. La fiche détaillée

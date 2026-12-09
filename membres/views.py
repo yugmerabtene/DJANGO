@@ -1,13 +1,17 @@
 """Vues de l'application de gestion des utilisateurs."""
 
 from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from .forms import MembreForm
+from .forms import ConnexionForm, InscriptionForm, MembreForm
 from .models import Membre
+
 
 TRIS = {
     "nom": ("nom", "prenom"),
@@ -125,6 +129,78 @@ def test(request):
             "date": timezone.now(),
         },
     )
+
+
+def inscription(request):
+    """Crée un compte utilisateur et connecte immédiatement la personne."""
+    if request.user.is_authenticated:
+        return redirect("membres:mon_compte")
+
+    if request.method == "POST":
+        form = InscriptionForm(request.POST)
+        if form.is_valid():
+            membre = form.save()
+            login(request, membre.utilisateur)
+            messages.success(
+                request,
+                f"Bienvenue {membre.prenom}, votre compte a été créé.",
+            )
+            return redirect("membres:mon_compte")
+    else:
+        form = InscriptionForm()
+
+    return render(
+        request,
+        "membres/inscription.html",
+        {"form": form},
+    )
+
+
+class ConnexionView(LoginView):
+    """Connexion par adresse e-mail et mot de passe."""
+
+    template_name = "membres/connexion.html"
+    authentication_form = ConnexionForm
+    redirect_authenticated_user = True
+
+
+def deconnexion(request):
+    """Déconnecte l'utilisateur après un formulaire POST."""
+    if request.method == "POST":
+        logout(request)
+        messages.success(request, "Vous êtes déconnecté.")
+    return redirect("membres:index")
+
+
+@login_required
+def mon_compte(request):
+    """Affiche le compte de l'utilisateur connecté."""
+    membre = getattr(request.user, "membre", None)
+    return render(
+        request,
+        "membres/mon_compte.html",
+        {"membre": membre},
+    )
+
+
+@login_required
+def supprimer_compte(request):
+    """Supprime le compte de l'utilisateur connecté et son membre associé."""
+    if request.user.is_superuser:
+        messages.error(
+            request,
+            "Un compte administrateur ne peut pas être supprimé depuis cette page.",
+        )
+        return redirect("membres:mon_compte")
+
+    if request.method == "POST":
+        utilisateur = request.user
+        logout(request)
+        utilisateur.delete()
+        messages.success(request, "Votre compte a été supprimé.")
+        return redirect("membres:index")
+
+    return render(request, "membres/supprimer_compte.html")
 
 
 def erreur_404(request, exception=None):

@@ -178,4 +178,4 @@ Dans l'admin, ouvrir l'utilisateur et décocher **Actif**.
 
 ---
 
-Précédent : [Index, 404 et vue de test](12-index-404-test.md) | Suivant : [Personnaliser l'admin](14-personnaliser-admin.md)
+Précédent : [Index, 404 et vue de test](12-index-404-test.md) | Suivant : [Inscription, connexion et compte](14-authentification.md)

@@ -1,4 +1,4 @@
-# Chapitre 16 — Fichiers statiques et styles
+# Chapitre 17 — Fichiers statiques et styles
 
 ## Projet fil rouge — où en est-on ?
 
@@ -288,4 +288,4 @@ externe en production.
 
 ---
 
-Précédent : [QuerySets](15-querysets.md) | Suivant : [WhiteNoise et collectstatic](17-whitenoise-collectstatic.md)
+Précédent : [QuerySets](16-querysets.md) | Suivant : [WhiteNoise et collectstatic](18-whitenoise-collectstatic.md)

@@ -1,4 +1,4 @@
-# Chapitre 14 — Personnaliser l'admin
+# Chapitre 15 — Personnaliser l'admin
 
 ## Projet fil rouge — où en est-on ?
 
@@ -214,4 +214,4 @@ Lire le message d'erreur de `python manage.py check` : il indique le champ exact
 
 ---
 
-Précédent : [Admin et utilisateurs](13-admin-utilisateurs.md) | Suivant : [QuerySets](15-querysets.md)
+Précédent : [Inscription, connexion et compte](14-authentification.md) | Suivant : [QuerySets](16-querysets.md)

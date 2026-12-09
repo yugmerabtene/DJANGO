@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<section class="entete-connexion">
+    <p class="surtitre">Nouveau compte</p>
+    <h1>Créer un compte</h1>
+    <p>Inscrivez-vous pour accéder à votre espace personnel.</p>
+</section>
+
+<form class="carte formulaire formulaire-etroit" method="post" novalidate>
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <div class="actions-formulaire">
+        <button class="bouton bouton-principal" type="submit">Créer mon compte</button>
+        <a class="bouton" href="{% url 'membres:connexion' %}">J'ai déjà un compte</a>
+    </div>
+</form>
+
+<p class="lien-formulaire">
+    Déjà inscrit ? <a href="{% url 'membres:connexion' %}">Se connecter</a>
+</p>
+{% endblock %}

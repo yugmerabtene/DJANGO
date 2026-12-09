@@ -9,17 +9,26 @@ from .models import Membre
 class MembreAdmin(admin.ModelAdmin):
     """Configure l'affichage et les actions sur les membres."""
 
-    list_display = ("prenom", "nom", "email", "role", "actif", "date_inscription")
+    list_display = (
+        "prenom",
+        "nom",
+        "email",
+        "role",
+        "actif",
+        "utilisateur",
+        "date_inscription",
+    )
     list_display_links = ("prenom", "nom")
     list_filter = ("actif", "role", "date_inscription")
     list_editable = ("actif",)
-    search_fields = ("prenom", "nom", "email")
+    search_fields = ("prenom", "nom", "email", "utilisateur__username")
     ordering = ("nom", "prenom")
     readonly_fields = ("date_inscription", "date_modification")
+    list_select_related = ("utilisateur",)
     actions = ("activer_membres", "desactiver_membres")
     fieldsets = (
         ("Identité", {"fields": ("prenom", "nom", "email", "telephone")}),
-        ("Compte", {"fields": ("role", "actif")}),
+        ("Compte", {"fields": ("utilisateur", "role", "actif")}),
         ("Dates", {"fields": ("date_inscription", "date_modification")}),
     )
 

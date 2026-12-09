@@ -1,4 +1,4 @@
-# Chapitre 17 — WhiteNoise et collectstatic
+# Chapitre 18 — WhiteNoise et collectstatic
 
 ## Projet fil rouge — où en est-on ?
 
@@ -222,4 +222,4 @@ démarrage de Gunicorn.
 
 ---
 
-Précédent : [Fichiers statiques et styles](16-fichiers-statiques.md) | Suivant : [Dockeriser Django et MySQL](18-docker-mysql.md)
+Précédent : [Fichiers statiques et styles](17-fichiers-statiques.md) | Suivant : [Dockeriser Django et MySQL](19-docker-mysql.md)

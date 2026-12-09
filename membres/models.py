@@ -1,5 +1,6 @@
 """Modèle de données des utilisateurs."""
 
+from django.conf import settings
 from django.db import models
 
 
@@ -11,6 +12,14 @@ class Membre(models.Model):
         EDITEUR = "editeur", "Éditeur"
         ADMINISTRATEUR = "administrateur", "Administrateur"
 
+    utilisateur = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="membre",
+        verbose_name="compte utilisateur",
+    )
     prenom = models.CharField("prénom", max_length=100)
     nom = models.CharField("nom", max_length=100)
     email = models.EmailField("adresse e-mail", unique=True)

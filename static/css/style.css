@@ -72,9 +72,35 @@ a:hover {
     text-decoration: none;
 }
 
-.navigation a:hover {
+.navigation a:hover,
+.navigation .lien-navigation:hover {
     background: #eef3ff;
     color: var(--primaire-fonce);
+}
+
+.navigation .lien-inscription {
+    background: var(--primaire);
+    color: #ffffff;
+}
+
+.navigation .lien-inscription:hover {
+    background: var(--primaire-fonce);
+    color: #ffffff;
+}
+
+.navigation .deconnexion {
+    margin: 0;
+}
+
+.navigation .lien-navigation {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texte-doux);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .conteneur {
@@ -364,6 +390,44 @@ a:hover {
 
 .formulaire {
     max-width: 760px;
+}
+
+.formulaire-etroit {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.entete-connexion {
+    max-width: 560px;
+    margin: 0 auto 22px;
+    text-align: center;
+}
+
+.entete-connexion h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+}
+
+.entete-connexion p {
+    margin: 8px 0 0;
+    color: var(--texte-doux);
+}
+
+.lien-formulaire {
+    max-width: 560px;
+    margin: 18px auto 0;
+    color: var(--texte-doux);
+    text-align: center;
+}
+
+.section-separee {
+    margin-top: 34px;
+}
+
+.section-separee h2 {
+    margin: 0;
+    letter-spacing: -0.03em;
 }
 
 .formulaire p {

@@ -1,4 +1,4 @@
-# Chapitre 18 — Dockeriser Django et MySQL
+# Chapitre 19 — Dockeriser Django et MySQL
 
 ## Projet fil rouge — où en est-on ?
 
@@ -11,6 +11,7 @@ DJANGO/
 ├── config/settings.py    ← [MODIFIÉ]
 ├── Dockerfile            ← [NOUVEAU]
 ├── docker-compose.yml    ← [NOUVEAU]
+├── docker/mysql/init/01-grant-test-database.sh ← [NOUVEAU]
 ├── .env.example          ← [NOUVEAU]
 └── .dockerignore         ← [NOUVEAU]
 ```
@@ -185,6 +186,7 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
       interval: 5s
@@ -228,6 +230,28 @@ Points importants :
 - le port 3306 n'est pas exposé à l'hôte : seul `web` joint `db` ;
 - le port 8000 est exposé pour le navigateur ;
 - `collectstatic` tourne au démarrage avec les réglages de production.
+
+Le dossier `docker/mysql/init` contient un script exécuté à la première création
+du volume MySQL. Il autorise l'utilisateur applicatif à créer la base de test
+utilisée par `manage.py test`.
+
+**Fichier : `docker/mysql/init/01-grant-test-database.sh`** (nouveau)
+
+```sh
+#!/bin/sh
+
+base="${MYSQL_DATABASE:-gestion_membres}"
+utilisateur="${MYSQL_USER:-gestion}"
+
+mysql --protocol=socket -uroot -p"${MYSQL_ROOT_PASSWORD}" <<SQL
+GRANT ALL PRIVILEGES ON \`test_${base}\`.* TO '${utilisateur}'@'%';
+FLUSH PRIVILEGES;
+SQL
+```
+
+Ce script ne s'exécute que sur un volume MySQL vide. Pour un volume déjà créé,
+exécuter la même autorisation manuellement ou repartir avec `docker compose down
+-v`.
 
 ## 6. Le fichier .env.example
 
@@ -375,4 +399,4 @@ Configurer aussi :
 
 ---
 
-Précédent : [WhiteNoise et collectstatic](17-whitenoise-collectstatic.md) | Suivant : [Projet final](19-projet-final.md)
+Précédent : [WhiteNoise et collectstatic](18-whitenoise-collectstatic.md) | Suivant : [Projet final](20-projet-final.md)

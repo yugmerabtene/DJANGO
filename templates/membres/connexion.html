@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion — Gestion des utilisateurs{% endblock %}
+
+{% block content %}
+<section class="entete-connexion">
+    <p class="surtitre">Espace personnel</p>
+    <h1>Connexion</h1>
+    <p>Utilisez l'adresse e-mail et le mot de passe de votre compte.</p>
+</section>
+
+<form class="carte formulaire formulaire-etroit" method="post" novalidate>
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    <div class="actions-formulaire">
+        <button class="bouton bouton-principal" type="submit">Se connecter</button>
+        <a class="bouton" href="{% url 'membres:inscription' %}">Créer un compte</a>
+    </div>
+</form>
+
+<p class="lien-formulaire">
+    Pas encore de compte ? <a href="{% url 'membres:inscription' %}">S'inscrire</a>
+</p>
+{% endblock %}
